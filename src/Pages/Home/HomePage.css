@@ -1,0 +1,130 @@
+.home-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.half {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.3s ease;
+}
+
+/* Backgrounds */
+.left-half {
+  background-image: url("../../assets/homepagenba.jpg");
+}
+
+.right-half {
+  background-image: url("../../assets/homepagef1.jpg");
+}
+
+/* Shared text styling */
+.text-wrapper {
+  display: flex;
+  font-size: 6vw;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+/* 🏀 NBA side – solid bright blue with light outline */
+.left-text {
+  color: #0939d6; /* vivid blue */
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 15px rgba(30, 144, 255, 0.8),
+    0 0 30px rgba(30, 144, 255, 0.6);
+}
+
+/* 🏎️ F1 side – solid orange-red with bright outline */
+.right-text {
+  color: #e30606; /* bright orange-red */
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 15px rgba(255, 69, 0, 0.8),
+    0 0 30px rgba(255, 69, 0, 0.6);
+}
+
+/* Add space between GAME and ON */
+.space {
+  width: 0.6em;
+}
+
+/* ✨ Hover effect (just scale and sharpen) */
+.left-text.glow:hover {
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 20px rgba(30, 144, 255, 1),
+    0 0 40px rgba(30, 144, 255, 0.9);
+  transform: scale(1.05);
+}
+
+.right-text.glow:hover {
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 1),
+    0 0 20px rgba(255, 69, 0, 1),
+    0 0 40px rgba(255, 69, 0, 0.9);
+  transform: scale(1.05);
+}
+
+/* Slight overlap for smooth letter spacing */
+.animated-letter {
+  margin-left: -0.05em;
+  position: relative;
+}
+
+/* Clickable container */
+.whole-text-link {
+  text-decoration: none;
+  display: flex;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .home-container {
+    flex-direction: column;
+  }
+
+  .text-wrapper {
+    font-size: 10vw;
+  }
+}
+
+/* 🔹 Compact, clean Sign Out button */
+.signout-btn {
+  position: absolute;
+  top: 12px;           /* closer to the top */
+  right: 18px;         /* closer to the right edge */
+  padding: 6px 14px;   /* smaller size */
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(90deg, #ff4d00, #ff7b00);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(255, 100, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  z-index: 10;
+  opacity: 0.9;        /* slightly transparent so it blends in */
+}
+
+.signout-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 120, 0, 0.9);
+  opacity: 1;          /* brightens a little on hover */
+}
+
+.signout-btn:active {
+  transform: scale(0.96);
+}

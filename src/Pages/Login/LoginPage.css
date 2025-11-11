@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+.login-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.background {
+  /* No background gradient needed here as the image will cover it */
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.car {
+  position: absolute;
+  top: 0; /* Position at the top */
+  left: 0; /* Position at the left */
+  width: calc(100% + 40px); /* Make it full width */
+  height: 100%; /* Make it full height */
+  object-fit: cover; /* This will make the image cover the entire container without distorting its aspect ratio */
+  opacity: 1; /* Make sure the image is fully visible */
+  filter: none; /* Remove the drop shadow from the car */
+  z-index: 0; /* <-- MODIFICATION: Puts car at the back */
+}
+
+/* MODIFICATION: This rule is now the animation */
+.background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  z-index: 1; /* Sits ON TOP of the .car image */
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 0, 0, 0.2) 45%, /* Faint red streak */
+    rgba(0, 255, 255, 0.2) 55%, /* Faint blue streak */
+    transparent 80%
+  );
+  animation: neonStreak 4s linear infinite; /* Animation speed */
+}
+
+/* This animation is now used by .background::after */
+@keyframes neonStreak {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.login-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 20, 0.7); /* Reduced opacity for more transparency */
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  z-index: 2; /* This was already correct */
+  box-shadow: none; /* Removed the box shadow */
+}
+
+.login-form h2 {
+  color: rgb(255, 255, 255);
+  margin-bottom: 20px;
+  font-family: 'Audiowide', cursive; /* <-- This applies the new font */
+  letter-spacing: 1.5px;            /* <-- This adds a cool spacing effect */
+  text-transform: uppercase;        /* <-- Makes it all caps (optional) */
+}
+
+.login-form input {
+  display: block;
+  width: 250px;
+  margin: 10px auto;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  background: #ffffff;
+  color: rgb(0, 0, 0);
+}
+
+.login-form button {
+  margin-top: 15px;
+  padding: 10px 30px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-form button:hover {
+  background: #bc0606;
+}
+
+.signup-link {
+  margin-top: 1rem;
+  color: #eee;
+}
+
+.signup-link a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.signup-link a:hover {
+  color: #ff4444;
+}

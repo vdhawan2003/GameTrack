@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+.signup-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.signup-background {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.signup-car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + 40px);
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  z-index: 0;
+}
+
+.signup-background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  z-index: 1;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 0, 0, 0.2) 45%,
+    rgba(0, 255, 255, 0.2) 55%,
+    transparent 80%
+  );
+  animation: neonStreak 4s linear infinite;
+}
+
+@keyframes neonStreak {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.signup-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(20, 20, 20, 0.6);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  z-index: 2;
+}
+
+.signup-form h2 {
+  color: white;
+  margin-bottom: 20px;
+  font-family: 'Audiowide', cursive;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.signup-form input {
+  display: block;
+  width: 250px;
+  margin: 10px auto;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #000;
+}
+
+.signup-form button {
+  margin-top: 15px;
+  padding: 10px 30px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.signup-form button:hover {
+  background: #bc0606;
+}
+
+.signup-login-link {
+  margin-top: 1rem;
+  color: #eee;
+}
+
+.signup-login-link a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.signup-login-link a:hover {
+  color: #ff4444;
+}
+
+
+.error-message {
+  color: #ffffff; /* changed from red to white */
+  font-size: 14px;
+  margin-bottom: 8px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1); /* subtle translucent background for contrast */
+  padding: 6px 10px;
+  border-radius: 6px;
+}

@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+.landing-root {
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #03050a 0%, #06080d 40%, #000 100%);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: #fff;
+}
+
+/* neon lines (visual) */
+.neon-line {
+  position: absolute;
+  width: 2px;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.8), transparent);
+  opacity: 0.5;
+  animation: drift 5s linear infinite;
+  z-index: 1;
+}
+.neon-line:nth-child(1) { left: 10%; top: 10%; animation-delay: 0s; }
+.neon-line:nth-child(2) { left: 35%; top: 70%; animation-delay: 1s; }
+.neon-line:nth-child(3) { left: 60%; top: 30%; animation-delay: 2s; }
+.neon-line:nth-child(4) { left: 80%; top: 60%; animation-delay: 3s; }
+.neon-line:nth-child(5) { left: 25%; top: 85%; animation-delay: 4s; }
+@keyframes drift {
+  0% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-200px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.4; }
+}
+
+/* Sign In (single-color cyan) */
+.signin-wrap {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+/* 🔥 Updated Sign In (orangish-red) */
+.signin-btn {
+  background: #ff3b1f; /* bright racing red-orange */
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(255, 60, 20, 0.4);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.signin-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 30px rgba(255, 60, 20, 0.7);
+}
+
+
+/* Title */
+.landing-title {
+  position: absolute;
+  top: 42%;
+  font-family: 'Audiowide', sans-serif;
+  font-size: clamp(48px, 9vw, 120px);
+  letter-spacing: 3px;
+  z-index: 5;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #00eaff, #007bff, #ffd700, #ff7b00, #ff004c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 400%;
+  animation: textFlow 5s infinite linear;
+  text-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+@keyframes textFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.landing-letter { display:inline-block; }
+
+/* Track container (behind title & button) */
+.track-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none; /* does not block clicks */
+}
+.track-wrap svg { width:100%; height:100%; display:block; }
+
